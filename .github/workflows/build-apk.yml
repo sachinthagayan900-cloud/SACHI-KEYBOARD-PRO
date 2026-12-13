@@ -40,15 +40,21 @@ jobs:
         run: |
           mkdir project
           unzip -q SACHI-KEYBOARD-PRO-FULL-v2.zip -d project
-          find project -maxdepth 3 -type f | head -80
+          find project -maxdepth 4 | head -80
 
       - name: Build debug APK
-        run: gradle -p project :app:assembleDebug
+        run: |
+          SETTINGS=$(find project -name 'settings.gradle*' | head -n 1)
+          if [ -z "$SETTINGS" ]; then
+            echo "No settings.gradle found in zip"
+            exit 1
+          fi
+          gradle -p "$(dirname "$SETTINGS")" :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: SACHI-KEYBOARD-PRO-debug-APK
-          path: project/app/build/outputs/apk/debug/app-debug.apk
+          path: project/**/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 30
