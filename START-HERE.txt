@@ -1,0 +1,19 @@
+SACHI KEYBOARD PRO — GitHub APK build package
+
+Upload these TWO items to the ROOT of a new GitHub repository:
+1. SACHI-KEYBOARD-PRO-FULL-v2.zip
+2. .github/workflows/build-apk.yml
+
+Important: GitHub's web upload page may hide dot-folders. If you cannot upload
+.github/workflows/build-apk.yml as a file, create it directly on GitHub:
+Add file > Create new file, enter the exact filename
+.github/workflows/build-apk.yml, paste the workflow contents from this package,
+and commit it.
+
+Then open the repository's Actions tab. Select "Build SACHI KEYBOARD PRO APK"
+and tap "Run workflow" if it has not started automatically after the commit.
+When the run is green, open it and download the artifact named
+SACHI-KEYBOARD-PRO-debug-APK. Extract the downloaded artifact ZIP to get
+app-debug.apk.
+
+This creates a debug APK for testing, not a signed Play Store release.
