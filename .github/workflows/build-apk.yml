@@ -49,7 +49,17 @@ jobs:
             echo "No settings.gradle found in zip"
             exit 1
           fi
-          gradle -p "$(dirname "$SETTINGS")" :app:assembleDebug
+          ROOT=$(dirname "$SETTINGS")
+          cat >> "$ROOT/app/build.gradle.kts" <<'EOF'
+
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+          }
+          EOF
+          gradle -p "$ROOT" :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
